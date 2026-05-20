@@ -1,0 +1,109 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { font-family: 'Space Grotesk', sans-serif; }
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0,224,99,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,224,99,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.radial-glow {
+  background: radial-gradient(ellipse 80% 50% at 10% 20%, rgba(0,224,99,0.07) 0%, transparent 60%),
+              radial-gradient(ellipse 60% 40% at 90% 80%, rgba(56,189,248,0.04) 0%, transparent 60%);
+}
+
+.hero-title {
+  background: linear-gradient(135deg, #ffffff 0%, rgba(255,255,255,0.7) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-title span {
+  background: linear-gradient(135deg, #2bfa86, #00b84e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.kpi-card {
+  background: rgba(17, 26, 21, 0.8);
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.kpi-card:hover { transform: translateY(-2px); }
+
+.chart-card {
+  background: rgba(17, 26, 21, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+.goal-card {
+  background: rgba(17, 26, 21, 0.8);
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s ease;
+}
+.goal-card:hover { transform: translateY(-2px); }
+
+.progress-bar-bg { background: rgba(255,255,255,0.06); }
+
+.progress-fill {
+  width: 0%;
+  transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(43,250,134,0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(43,250,134,0); }
+}
+
+.chart-toggle {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.chart-toggle:hover, .chart-toggle.active {
+  background: rgba(43,250,134,0.1);
+  border-color: rgba(43,250,134,0.4);
+  color: #2bfa86;
+}
+
+.modal-box {
+  animation: modalIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+#modal.flex { display: flex !important; }
+
+tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  transition: background 0.15s;
+}
+tbody tr:hover { background: rgba(43,250,134,0.03); }
+
+.bar-bg { background: rgba(255,255,255,0.06); border-radius: 4px; height: 6px; }
+.bar-fill { height: 6px; border-radius: 4px; background: linear-gradient(90deg, #2bfa86, #00b84e); width: 0; transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+select option { background: #111a15; }
+
+@keyframes countUp {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}

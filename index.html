@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoSphere — Global Climate Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            eco: { 50:'#edfff4', 100:'#d5ffe8', 200:'#aeffd3', 300:'#70ffb0', 400:'#2bfa86', 500:'#00e063', 600:'#00b84e', 700:'#008f3d', 800:'#026f33', 900:'#045b2c' },
+            slate2: { 900:'#0a0f0d', 800:'#111a15', 700:'#182420', 600:'#1f2e28' }
+          },
+          fontFamily: { syne: ['Syne','sans-serif'], grotesk: ['Space Grotesk','sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate2-900 text-white font-grotesk min-h-screen overflow-x-hidden">
+
+  <!-- Animated background grid -->
+  <div class="fixed inset-0 grid-bg pointer-events-none z-0"></div>
+  <div class="fixed inset-0 pointer-events-none z-0 radial-glow"></div>
+
+  <!-- NAV -->
+  <nav class="relative z-10 flex items-center justify-between px-6 md:px-12 py-5 border-b border-white/5">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-eco-400 flex items-center justify-center pulse-dot">
+        <svg width="16" height="16" fill="none" stroke="#0a0f0d" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><circle cx="19" cy="5" r="3" fill="#0a0f0d" stroke="none"/></svg>
+      </div>
+      <span class="font-syne font-800 text-xl tracking-tight">Eco<span class="text-eco-400">Sphere</span></span>
+    </div>
+    <div class="hidden md:flex items-center gap-8 text-sm text-white/60">
+      <a href="#overview" class="hover:text-eco-400 transition-colors">Overview</a>
+      <a href="#emissions" class="hover:text-eco-400 transition-colors">Emissions</a>
+      <a href="#goals" class="hover:text-eco-400 transition-colors">Goals</a>
+      <a href="#map" class="hover:text-eco-400 transition-colors">Countries</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="text-xs text-eco-400 border border-eco-400/30 rounded-full px-3 py-1 bg-eco-400/5">● Live Data</span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="relative z-10 px-6 md:px-12 pt-16 pb-12">
+    <div class="max-w-4xl">
+      <div class="inline-flex items-center gap-2 text-xs text-eco-400 border border-eco-400/20 rounded-full px-3 py-1.5 mb-6 bg-eco-400/5">
+        <span class="w-1.5 h-1.5 bg-eco-400 rounded-full animate-pulse"></span>
+        Updated · May 2025
+      </div>
+      <h1 class="font-syne text-5xl md:text-7xl font-extrabold leading-none mb-4 hero-title">
+        Our Planet<br /><span class="text-eco-400">Is Changing.</span>
+      </h1>
+      <p class="text-white/50 text-lg max-w-xl leading-relaxed mb-10">
+        Real-time climate metrics, carbon emissions, renewable energy adoption, and global sustainability goals — all in one place.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <button onclick="scrollToSection('emissions')" class="px-6 py-3 bg-eco-400 text-slate2-900 font-semibold rounded-xl hover:bg-eco-300 transition-all hover:scale-105 active:scale-95">
+          Explore Data →
+        </button>
+        <button onclick="openModal()" class="px-6 py-3 border border-white/10 text-white/70 rounded-xl hover:border-eco-400/50 hover:text-white transition-all">
+          My Carbon Footprint
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPI CARDS -->
+  <section id="overview" class="relative z-10 px-6 md:px-12 pb-12">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="kpi-card rounded-2xl p-5 border border-white/5 hover:border-eco-400/30 transition-all group">
+        <p class="text-white/40 text-xs uppercase tracking-widest mb-2">Global Temp Rise</p>
+        <p class="font-syne text-4xl font-bold text-eco-400 counter" data-target="1.2" data-suffix="°C">0°C</p>
+        <p class="text-xs text-red-400 mt-2">↑ +0.3 from 2010</p>
+      </div>
+      <div class="kpi-card rounded-2xl p-5 border border-white/5 hover:border-eco-400/30 transition-all group">
+        <p class="text-white/40 text-xs uppercase tracking-widest mb-2">CO₂ Levels</p>
+        <p class="font-syne text-4xl font-bold text-eco-400 counter" data-target="421" data-suffix=" ppm">0 ppm</p>
+        <p class="text-xs text-red-400 mt-2">↑ Highest in 800k yrs</p>
+      </div>
+      <div class="kpi-card rounded-2xl p-5 border border-white/5 hover:border-eco-400/30 transition-all group">
+        <p class="text-white/40 text-xs uppercase tracking-widest mb-2">Renewables Share</p>
+        <p class="font-syne text-4xl font-bold text-eco-400 counter" data-target="30" data-suffix="%">0%</p>
+        <p class="text-xs text-eco-400 mt-2">↑ +8% from 2018</p>
+      </div>
+      <div class="kpi-card rounded-2xl p-5 border border-white/5 hover:border-eco-400/30 transition-all group">
+        <p class="text-white/40 text-xs uppercase tracking-widest mb-2">Sea Level Rise</p>
+        <p class="font-syne text-4xl font-bold text-eco-400 counter" data-target="101" data-suffix=" mm">0 mm</p>
+        <p class="text-xs text-red-400 mt-2">↑ Since 1993</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARTS SECTION -->
+  <section id="emissions" class="relative z-10 px-6 md:px-12 pb-12">
+    <div class="grid md:grid-cols-2 gap-6">
+
+      <!-- Emissions Chart -->
+      <div class="chart-card rounded-2xl p-6 border border-white/5">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h2 class="font-syne text-xl font-bold">Global CO₂ Emissions</h2>
+            <p class="text-white/40 text-sm">Gigatons per year · 1990–2024</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="toggleChart('annual')" id="btn-annual" class="chart-toggle active text-xs px-3 py-1 rounded-lg">Annual</button>
+            <button onclick="toggleChart('cumulative')" id="btn-cumulative" class="chart-toggle text-xs px-3 py-1 rounded-lg">Cumulative</button>
+          </div>
+        </div>
+        <canvas id="emissionsChart" height="220"></canvas>
+      </div>
+
+      <!-- Renewable Donut -->
+      <div class="chart-card rounded-2xl p-6 border border-white/5">
+        <div class="mb-6">
+          <h2 class="font-syne text-xl font-bold">Energy Mix 2024</h2>
+          <p class="text-white/40 text-sm">Global electricity generation</p>
+        </div>
+        <div class="flex items-center gap-6">
+          <div style="width:180px;height:180px;flex-shrink:0">
+            <canvas id="energyDonut"></canvas>
+          </div>
+          <div class="flex flex-col gap-3 text-sm">
+            <div class="flex items-center gap-3"><span class="w-3 h-3 rounded-full bg-eco-400 flex-shrink-0"></span><span class="text-white/70">Solar <span class="text-white font-medium">13%</span></span></div>
+            <div class="flex items-center gap-3"><span class="w-3 h-3 rounded-full bg-sky-400 flex-shrink-0"></span><span class="text-white/70">Wind <span class="text-white font-medium">10%</span></span></div>
+            <div class="flex items-center gap-3"><span class="w-3 h-3 rounded-full bg-blue-500 flex-shrink-0"></span><span class="text-white/70">Hydro <span class="text-white font-medium">7%</span></span></div>
+            <div class="flex items-center gap-3"><span class="w-3 h-3 rounded-full bg-yellow-500 flex-shrink-0"></span><span class="text-white/70">Coal <span class="text-white font-medium">36%</span></span></div>
+            <div class="flex items-center gap-3"><span class="w-3 h-3 rounded-full bg-orange-500 flex-shrink-0"></span><span class="text-white/70">Oil/Gas <span class="text-white font-medium">34%</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUSTAINABILITY GOALS -->
+  <section id="goals" class="relative z-10 px-6 md:px-12 pb-12">
+    <h2 class="font-syne text-3xl font-bold mb-2">Paris Agreement Goals</h2>
+    <p class="text-white/40 text-sm mb-8">Progress tracking toward 2030 & 2050 targets</p>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="goal-card rounded-2xl p-6 border border-white/5">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <p class="text-white/50 text-xs uppercase tracking-widest">Net Zero Target</p>
+            <p class="font-syne text-2xl font-bold mt-1">2050</p>
+          </div>
+          <span class="text-xs px-2 py-1 rounded-full bg-yellow-400/10 text-yellow-400 border border-yellow-400/20">At Risk</span>
+        </div>
+        <div class="progress-bar-bg rounded-full h-2 mb-2">
+          <div class="h-2 rounded-full bg-yellow-400 progress-fill" style="--target-w: 38%"></div>
+        </div>
+        <p class="text-xs text-white/40">38% of countries committed with legislation</p>
+      </div>
+      <div class="goal-card rounded-2xl p-6 border border-white/5">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <p class="text-white/50 text-xs uppercase tracking-widest">Deforestation Halt</p>
+            <p class="font-syne text-2xl font-bold mt-1">2030</p>
+          </div>
+          <span class="text-xs px-2 py-1 rounded-full bg-red-400/10 text-red-400 border border-red-400/20">Off Track</span>
+        </div>
+        <div class="progress-bar-bg rounded-full h-2 mb-2">
+          <div class="h-2 rounded-full bg-red-400 progress-fill" style="--target-w: 18%"></div>
+        </div>
+        <p class="text-xs text-white/40">18% reduction so far — need 100% by 2030</p>
+      </div>
+      <div class="goal-card rounded-2xl p-6 border border-white/5">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <p class="text-white/50 text-xs uppercase tracking-widest">Clean Energy</p>
+            <p class="font-syne text-2xl font-bold mt-1">2030</p>
+          </div>
+          <span class="text-xs px-2 py-1 rounded-full bg-eco-400/10 text-eco-400 border border-eco-400/20">On Track</span>
+        </div>
+        <div class="progress-bar-bg rounded-full h-2 mb-2">
+          <div class="h-2 rounded-full bg-eco-400 progress-fill" style="--target-w: 63%"></div>
+        </div>
+        <p class="text-xs text-white/40">63% toward global 60% renewables target</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTRY TABLE -->
+  <section id="map" class="relative z-10 px-6 md:px-12 pb-16">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="font-syne text-3xl font-bold">Top Emitters</h2>
+        <p class="text-white/40 text-sm">Annual CO₂ emissions by country · 2024 est.</p>
+      </div>
+      <div class="relative">
+        <input id="countrySearch" oninput="filterCountries()" type="text" placeholder="Search country…" class="bg-white/5 border border-white/10 rounded-xl px-4 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-eco-400/50 w-44" />
+      </div>
+    </div>
+    <div class="rounded-2xl border border-white/5 overflow-hidden">
+      <table class="w-full text-sm" id="countryTable">
+        <thead>
+          <tr class="bg-white/3 border-b border-white/5">
+            <th class="text-left px-6 py-4 text-white/40 font-medium uppercase text-xs tracking-wider">#</th>
+            <th class="text-left px-6 py-4 text-white/40 font-medium uppercase text-xs tracking-wider">Country</th>
+            <th class="text-left px-6 py-4 text-white/40 font-medium uppercase text-xs tracking-wider">CO₂ (Gt)</th>
+            <th class="text-left px-6 py-4 text-white/40 font-medium uppercase text-xs tracking-wider">% of World</th>
+            <th class="text-left px-6 py-4 text-white/40 font-medium uppercase text-xs tracking-wider">Renewables</th>
+            <th class="text-left px-6 py-4 text-white/40 font-medium uppercase text-xs tracking-wider">Trend</th>
+          </tr>
+        </thead>
+        <tbody id="countryBody">
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CARBON FOOTPRINT MODAL -->
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm">
+    <div class="modal-box bg-slate2-800 border border-white/10 rounded-2xl p-8 w-full max-w-md mx-4">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-syne text-2xl font-bold">Your Carbon Footprint</h3>
+        <button onclick="closeModal()" class="text-white/40 hover:text-white text-xl">✕</button>
+      </div>
+      <div class="space-y-5">
+        <div>
+          <label class="text-white/50 text-xs uppercase tracking-wider block mb-2">Flights per year</label>
+          <input type="range" min="0" max="20" value="3" id="flightSlider" oninput="calcFootprint()" class="w-full accent-eco-400" />
+          <div class="flex justify-between text-xs text-white/40 mt-1"><span>0</span><span id="flightVal">3 flights</span><span>20</span></div>
+        </div>
+        <div>
+          <label class="text-white/50 text-xs uppercase tracking-wider block mb-2">Monthly electricity (kWh)</label>
+          <input type="range" min="50" max="2000" value="400" id="elecSlider" oninput="calcFootprint()" class="w-full accent-eco-400" />
+          <div class="flex justify-between text-xs text-white/40 mt-1"><span>50</span><span id="elecVal">400 kWh</span><span>2000</span></div>
+        </div>
+        <div>
+          <label class="text-white/50 text-xs uppercase tracking-wider block mb-2">Diet type</label>
+          <select id="dietSelect" onchange="calcFootprint()" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-eco-400/50">
+            <option value="3.3">🥩 Heavy meat eater</option>
+            <option value="2.5" selected>🍗 Average omnivore</option>
+            <option value="1.7">🥦 Vegetarian</option>
+            <option value="1.1">🌱 Vegan</option>
+          </select>
+        </div>
+        <div class="rounded-xl bg-eco-400/10 border border-eco-400/20 p-4 text-center">
+          <p class="text-white/50 text-xs uppercase tracking-wider mb-1">Your estimated footprint</p>
+          <p class="font-syne text-4xl font-bold text-eco-400" id="footprintResult">5.6</p>
+          <p class="text-eco-400 text-sm">tonnes CO₂/year</p>
+          <p class="text-white/30 text-xs mt-2">Global avg: 4.7 t · Target: &lt;2 t by 2030</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-white/5 px-6 md:px-12 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+    <p class="text-white/30 text-sm">Built with HTML · CSS · JavaScript · Tailwind · Chart.js</p>
+    <p class="text-white/20 text-xs">Data sources: Our World in Data · IEA · NASA GISS · NOAA</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
